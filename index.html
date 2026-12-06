@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Barasa Mungai | Cybersecurity & Python Developer</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a243b;
+      --border: #23304d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--green);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--green);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background-color: #7dd3fc;
+      opacity: 1;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      opacity: 1;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tech-pill {
+      font-size: 0.78rem;
+      background: var(--accent-glow);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">oworimungai<span>.sec</span></div>
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Open to Python, QA &amp; Cybersecurity Roles
+      </div>
+      <h1>Valentine Barasa Mungai</h1>
+      <p class="subtitle">
+        Python Developer, Cybersecurity Tooling Builder, and Quality Assurance Specialist. I build automated security utilities, conduct end-to-end software audits, and develop reliable backend scripts.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="https://github.com/oworimungai-bit" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile</a>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <h2>Featured Engineering &amp; Security Work</h2>
+      <p class="section-desc">Selected repositories, security utilities, and quality assurance deliverables.</p>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div>
+            <h3>Cybersecurity Tools Suite</h3>
+            <p>
+              A modular collection of Python-based security scripts designed for network reconnaissance, log analysis, vulnerability checks, and automated threat detection workflows.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Network Security</span>
+              <span class="tech-pill">CLI Automation</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/oworimungai-bit/cybersecurity-tools" target="_blank" rel="noopener">View Repository &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div>
+            <h3>ElimuVate End-to-End QA Audit</h3>
+            <p>
+              Comprehensive quality assurance testing and test-matrix architecture for an educational management platform, covering multi-school onboarding, billing workflows, and payment integrations.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">QA Testing</span>
+              <span class="tech-pill">Test Matrices</span>
+              <span class="tech-pill">API &amp; Billing Workflows</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="#contact">Request Case Study &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div>
+            <h3>AI Evaluation &amp; Code Verification</h3>
+            <p>
+              Domain-expert Python code auditing, test-case generation, and structured technical evaluation workflows for large language models and software systems.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-pill">Python 3</span>
+              <span class="tech-pill">Code Review</span>
+              <span class="tech-pill">Unit Testing</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/oworimungai-bit" target="_blank" rel="noopener">More on GitHub &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <h2>Core Technical Competencies</h2>
+      <p class="section-desc">Technologies and methodologies used in daily development and testing.</p>
+      <div class="skills-grid">
+        <span class="skill-tag">Python (Scripting &amp; Automation)</span>
+        <span class="skill-tag">Cybersecurity &amp; Reconnaissance</span>
+        <span class="skill-tag">End-to-End Quality Assurance (QA)</span>
+        <span class="skill-tag">Bug Reporting &amp; Reproduction</span>
+        <span class="skill-tag">Git &amp; GitHub Workflows</span>
+        <span class="skill-tag">Linux / Command Line</span>
+        <span class="skill-tag">HTML5 &amp; CSS3</span>
+        <span class="skill-tag">Technical Documentation</span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="border-bottom: none;">
+      <h2>Get In Touch</h2>
+      <p class="section-desc">Interested in collaborating or discussing an open role? Reach out directly.</p>
+      <div class="cta-group">
+        <a href="https://github.com/oworimungai-bit" target="_blank" rel="noopener" class="btn btn-primary">Connect on GitHub</a>
+        <!-- Replace the mailto link below with your preferred contact email -->
+        <a href="mailto:your.email@example.com" class="btn btn-secondary">Send an Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Valentine Barasa Mungai. Hosted via GitHub &amp; Vercel.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
